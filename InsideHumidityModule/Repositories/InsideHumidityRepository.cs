@@ -4,7 +4,7 @@ using System.Text;
 
 namespace InsideHumidityModule.Repositories
 {
-    internal class InsideHumidityRepository
+    public class InsideHumidityRepository
     {
     }
 }

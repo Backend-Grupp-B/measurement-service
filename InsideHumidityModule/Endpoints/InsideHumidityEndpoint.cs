@@ -4,7 +4,7 @@ using System.Text;
 
 namespace InsideHumidityModule.Endpoints
 {
-    internal class InsideHumidityEndpoint
+    public class InsideHumidityEndpoint
     {
     }
 }
