@@ -2,9 +2,8 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace InsideHumidityModule.Repositories
+namespace InsideHumidityModule.Repositories;
+
+public class InsideHumidityRepository
 {
-    public class InsideHumidityRepository
-    {
-    }
 }
