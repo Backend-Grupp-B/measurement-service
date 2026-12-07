@@ -1,6 +1,4 @@
 <Solution>
-  <Folder Name="/Modules/">
-    <Project Path="InsideHumidityModule/InsideHumidityModule.csproj" Id="789ed2e9-5e3d-4668-81ad-2c0feef30d93" />
-  </Folder>
+  <Folder Name="/Modules/" />
   <Project Path="MeasurementService.api/MeasurementService.api.csproj" />
 </Solution>
