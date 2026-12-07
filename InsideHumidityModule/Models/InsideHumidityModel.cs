@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
 namespace InsideHumidityModule.Models;
-
+/*Egentligen borde en CreateInsideHumidity.Dto skapas för att hantera Required valideringen*/
 public class InsideHumidityModel
 {
     [Required(ErrorMessage = "DeviceId is required")]
@@ -14,6 +14,7 @@ public class InsideHumidityModel
     public string Location { get; set; } = string.Empty;
 
     [Required(ErrorMessage = "Value is required")]
+    /*Luftfuktighet som kan vara mellan 0 och 100 därför används range, första värdet är det minsta, andra är max*/
     [Range(typeof(decimal), "0", "100", ErrorMessage = "Humidity must be between 0 and 100 percent.")]
     public decimal? Value { get; set; }
 
