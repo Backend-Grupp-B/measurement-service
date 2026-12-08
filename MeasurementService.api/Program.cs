@@ -1,8 +1,15 @@
+using InsideHumidityModule.Endpoints;
+using InsideHumidityModule.Repositories;
+using InsideHumidityModule.Services;
+
 var builder = WebApplication.CreateBuilder(args);
 
+builder.Services.AddSingleton<IHumidityRepository, InsideHumidityRepository>();
+builder.Services.AddScoped<IHumidityService, InsideHumidityService>();
 builder.Services.AddValidation();
 builder.Services.AddOpenApi();
 builder.Services.AddCors(x =>
+
 {
     x.AddDefaultPolicy(policy =>
 
@@ -20,6 +27,7 @@ builder.Services.AddCors(x =>
 
 var app = builder.Build();
 
+app.MapInsideHumidityEndpoints();
 app.UseHttpsRedirection();
 app.UseCors();
 app.UseAuthorization();
