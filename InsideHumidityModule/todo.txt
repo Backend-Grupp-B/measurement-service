@@ -6,7 +6,7 @@ Service: - taget från .Net för högpresterande REST-API:er och moderna mikrotj
 
 Service -> InsideHumidityService
 -SaveHumidity
--GetAll order?
+-GetAllHumidity order?
 
 IService -> IHumidityService
 
@@ -14,7 +14,7 @@ Repository: - taget från .Net för högpresterande REST-API:er och moderna mikr
 
 Repository -> InsideHumidityRepository
 -AddHumidity
--GetAll
+-GetAllHumidity
 
 Irepository -> IHumidityRepository
 

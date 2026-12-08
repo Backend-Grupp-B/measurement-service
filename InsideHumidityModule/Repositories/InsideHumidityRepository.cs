@@ -5,7 +5,7 @@ using System.Text;
 
 namespace InsideHumidityModule.Repositories;
 
-public class InsideHumidityRepository : IHumidityRepository
+public class InsideHumidityRepository : IHumidityRepository // Interface skapad efter att all funktionalitet är på plats genom ctrl + .
 {
     private readonly List<InsideHumidityModel> _humidity = []; // Här skapas en lista av InsideHumidityModel som heter _humidity
 

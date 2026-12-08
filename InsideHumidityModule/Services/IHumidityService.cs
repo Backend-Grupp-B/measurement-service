@@ -2,10 +2,9 @@
 
 namespace InsideHumidityModule.Services
 {
-    public interface IHumidityService
+    public interface IHumidityService // Skapad från ctrl + . i InsideHumidityService.
     {
         CreateHumidityResult SaveHumidity(CreateInsideHumidityDto humidityDto);
-
         IReadOnlyCollection<InsideHumidityModel> GetAllHumidity();
     }
 }

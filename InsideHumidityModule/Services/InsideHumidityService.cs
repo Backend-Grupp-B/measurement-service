@@ -7,7 +7,7 @@ using System.Text;
 
 namespace InsideHumidityModule.Services;
 
-public class InsideHumidityService : IHumidityService
+public class InsideHumidityService : IHumidityService // Interface skapad efter att all funktionalitet är på plats med ctrl + .
 {
     private readonly InsideHumidityRepository _repository; // Skapar ett fält som håller referensen till repositoryt.
 
