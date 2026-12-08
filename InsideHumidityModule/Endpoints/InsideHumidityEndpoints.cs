@@ -1,4 +1,6 @@
-﻿using Microsoft.AspNetCore.Builder;
+﻿using InsideHumidityModule.Models;
+using InsideHumidityModule.Services;
+using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Routing;
 using System;
@@ -14,15 +16,28 @@ public static class InsideHumidityEndpoints
     {
         var group = endpoints.MapGroup("/api/measurements/inside/humidity");
 
+        group.MapPost("", PostHumidity);
         group.MapGet("", GetHumidity);
 
         return endpoints;
     }
 
-    private static IResult GetHumidity()
+    private static IResult PostHumidity(CreateInsideHumidityDto humidityDto, IHumidityService service)
     {
-        return Results.Ok("Humidity measurement retrived successfully");
+        var result = service.SaveHumidity(humidityDto);
+        return Results.Created
+            (
+            "/api/measurements/inside/humidity",
+            result.InsideHumidityModel
+            );
         
+    }
+
+    private static IResult GetHumidity(IHumidityService service)
+    {
+        var result = service.GetAllHumidity();
+        return Results.Ok(result);
+
     }
 
 }
