@@ -28,9 +28,9 @@ public class InsideHumidityService
                 Timestamp = humidityDto.Timestamp
         };
 
-        _repository.Add(humidityModel); // anropar Repositoryt
+        _repository.AddHumidity(humidityModel); // anropar Repositoryt som tar över ansvaret för lagringen.
 
-        return new CreateHumidityResult // returnerar resultatet.
+        return new CreateHumidityResult // returnerar resultatet. Service meddelar att mätningen registrerats.
             (
             ResultStatusHTTP.Created, humidityModel
 
