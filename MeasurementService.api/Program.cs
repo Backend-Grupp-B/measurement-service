@@ -30,7 +30,6 @@ var app = builder.Build();
 app.MapInsideHumidityEndpoints();
 app.UseHttpsRedirection();
 app.UseCors();
-app.UseAuthorization();
 app.MapOpenApi();
 
 app.Run();
