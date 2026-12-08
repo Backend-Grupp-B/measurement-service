@@ -6,7 +6,7 @@ namespace InsideHumidityModule.Models;
 
 public enum ResultStatusHTTP
 {
-    Found = 200,
+    Ok = 200,
     Created = 201,
     Invalid = 400,
     Not_Found = 404,
