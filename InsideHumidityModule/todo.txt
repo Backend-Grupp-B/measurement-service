@@ -1,0 +1,30 @@
+﻿
+
+Dto för att skicka information.
+
+Service
+-create
+-get
+
+IService
+
+Repository
+-create
+-get
+
+Irepository
+
+Resultat - 
+- CreateHumidityResult -> ResultStatusHTTP ->
+- GetHumidityResult -> ResultStatusHTTP ->
+
+- ResultatStatusHTTP
+--Found = 200,
+--Created = 201,
+--Invalid = 400,
+--Not_Found = 404,
+--Already_Exists = 409,
+--Failed = 500,
+
+Lägga till dependencies i program
+app.MapInsideHumidityEndpoints
