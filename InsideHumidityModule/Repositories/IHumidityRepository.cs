@@ -4,6 +4,6 @@ namespace InsideHumidityModule.Repositories;
 
 public interface IHumidityRepository
 {
-    bool AddHumidity(InsideHumidityModel humidityModel);
-    IReadOnlyCollection<InsideHumidityModel> GetAll();
+    void AddHumidity(InsideHumidityModel humidityModel);
+    IReadOnlyCollection<InsideHumidityModel> GetAllHumidity();
 }

@@ -7,7 +7,7 @@ using System.Text;
 
 namespace InsideHumidityModule.Services;
 
-public class InsideHumidityService
+public class InsideHumidityService : IHumidityService
 {
     private readonly InsideHumidityRepository _repository; // Skapar ett fält som håller referensen till repositoryt.
 
@@ -20,12 +20,12 @@ public class InsideHumidityService
     {
         var humidityModel = new InsideHumidityModel // Omvandlar Dton till Model. Dto -> inkommande data. Model -> mätningen
         {
-                DeviceId = humidityDto.DeviceId,
-                Type = humidityDto.Type,
-                Location = humidityDto.Location,
-                Value = humidityDto.Value,
-                Unit = humidityDto.Unit,
-                Timestamp = humidityDto.Timestamp
+            DeviceId = humidityDto.DeviceId,
+            Type = humidityDto.Type,
+            Location = humidityDto.Location,
+            Value = humidityDto.Value,
+            Unit = humidityDto.Unit,
+            Timestamp = humidityDto.Timestamp
         };
 
         _repository.AddHumidity(humidityModel); // anropar Repositoryt som tar över ansvaret för lagringen.
@@ -35,6 +35,10 @@ public class InsideHumidityService
             ResultStatusHTTP.Created, humidityModel
 
             );
+    }
+    public IReadOnlyCollection<InsideHumidityModel> GetAllHumidity()
+    {
+        return _repository.GetAllHumidity();
     }
 
 }

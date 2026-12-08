@@ -18,10 +18,11 @@ public class InsideHumidityRepository : IHumidityRepository
 
     }
 
-    public IReadOnlyCollection<InsideHumidityModel> GetAll()
+    public IReadOnlyCollection<InsideHumidityModel> GetAllHumidity()
     {
 
         return _humidity.ToList(); // returnerar en kopia av listan. Samma sak som med.copy() i python
 
     }
+
 }

@@ -5,7 +5,7 @@ Dto för att skicka information <- Uppkom i fråga gällande var valideringen f�
 Service: - taget från .Net för högpresterande REST-API:er och moderna mikrotjänster
 
 Service -> InsideHumidityService
--Add
+-SaveHumidity
 -GetAll order?
 
 IService -> IHumidityService
@@ -13,7 +13,7 @@ IService -> IHumidityService
 Repository: - taget från .Net för högpresterande REST-API:er och moderna mikrotjänster
 
 Repository -> InsideHumidityRepository
--Add
+-AddHumidity
 -GetAll
 
 Irepository -> IHumidityRepository
@@ -38,8 +38,12 @@ Resultat: taget från lektion
 --Already_Exists = 409,
 --Failed = 500,
 
+
+
 Lägga till dependencies i program
 
 app.MapInsideHumidityEndpoints
 
 builder.services.AddSingleton<IHumidityRepository, InsideHumidityRepository>();
+
+builder.services.AddScoped<IHumidityService, InsideHumidityService>();
