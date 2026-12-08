@@ -1,7 +1,11 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
 namespace InsideHumidityModule.Models;
-/*Egentligen borde en CreateInsideHumidity.Dto skapas för att hantera Required valideringen*/
+ /*
+ * Egentligen borde en CreateInsideHumidity.Dto skapas för att hantera Required valideringen. 
+ * Här blir det dock en fråga om good enough och MVP. 
+ * Det är inget som krävs för uppgiften så är det då rätt eller fel att göra det?
+ */
 public class InsideHumidityModel
 {
     [Required(ErrorMessage = "DeviceId is required")]

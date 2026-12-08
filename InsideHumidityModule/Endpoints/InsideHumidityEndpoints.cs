@@ -23,7 +23,6 @@ public static class InsideHumidityEndpoints
     {
         return Results.Ok("Humidity measurement retrived successfully");
         
-        return Results.NoContent();
     }
 
 }
