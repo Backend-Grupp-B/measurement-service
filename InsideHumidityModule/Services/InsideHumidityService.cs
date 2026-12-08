@@ -9,9 +9,9 @@ namespace InsideHumidityModule.Services;
 
 public class InsideHumidityService : IHumidityService // Interface skapad efter att all funktionalitet är på plats med ctrl + .
 {
-    private readonly InsideHumidityRepository _repository; // Skapar ett fält som håller referensen till repositoryt.
+    private readonly IHumidityRepository _repository; // Skapar ett fält som håller referensen till repositoryt.
 
-    public InsideHumidityService(InsideHumidityRepository repository) // När service skapas får den Repositoryt skickat till sig.
+    public InsideHumidityService(IHumidityRepository repository) // När service skapas får den Repositoryt skickat till sig.
     {
         _repository = repository;
     }
