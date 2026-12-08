@@ -3,14 +3,14 @@
 Dto för att skicka information.
 
 Service
--create
--get
+-Add
+-GetAll
 
 IService
 
 Repository
--create
--get
+-Add
+-GetAll order?
 
 Irepository
 
@@ -27,4 +27,7 @@ Resultat -
 --Failed = 500,
 
 Lägga till dependencies i program
+
 app.MapInsideHumidityEndpoints
+
+builder.services.AddSingleton<IHumidityRepository, InsideHumidityRepository>();
