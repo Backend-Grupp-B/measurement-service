@@ -1,24 +1,36 @@
 ﻿
 
-Dto för att skicka information.
+Dto för att skicka information <- Uppkom i fråga gällande var valideringen för InsideHumidityModel borde finnas.
 
-Service
--Add
--GetAll
+Service: - taget från .Net för högpresterande REST-API:er och moderna mikrotjänster
 
-IService
-
-Repository
+Service -> InsideHumidityService
 -Add
 -GetAll order?
 
-Irepository
+IService -> IHumidityService
 
-Resultat - 
+Repository: - taget från .Net för högpresterande REST-API:er och moderna mikrotjänster
+
+Repository -> InsideHumidityRepository
+-Add
+-GetAll
+
+Irepository -> IHumidityRepository
+
+Resultat: taget från lektion
+
 - CreateHumidityResult -> ResultStatusHTTP ->
-- GetHumidityResult -> ResultStatusHTTP ->
+-- ResultStatusHTTP Status, <- Skickar status som finns i ResultStatusHTTP
+-- InsideHumidityModel? InsideHumidityModel = null <- returnerar InsideHumidityModel som oxå kan vara null, tomt.
 
-- ResultatStatusHTTP
+
+- GetHumidityResult -> ResultStatusHTTP ->
+--
+--
+
+
+- ResultatStatusHTTP <- HTTPkoder som kan vara relevanta för projektet. 
 --Found = 200,
 --Created = 201,
 --Invalid = 400,

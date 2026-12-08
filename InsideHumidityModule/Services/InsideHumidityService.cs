@@ -1,9 +1,40 @@
-﻿using System;
+﻿using InsideHumidityModule.Models;
+using InsideHumidityModule.Repositories;
+using System;
 using System.Collections.Generic;
+using System.Reflection.Metadata.Ecma335;
 using System.Text;
 
 namespace InsideHumidityModule.Services;
 
 public class InsideHumidityService
 {
+    private readonly InsideHumidityRepository _repository; // Skapar ett fält som håller referensen till repositoryt.
+
+    public InsideHumidityService(InsideHumidityRepository repository) // När service skapas får den Repositoryt skickat till sig.
+    {
+        _repository = repository;
+    }
+
+    public CreateHumidityResult SaveHumidity(CreateInsideHumidityDto humidityDto) // Servicen tar emot DTOn, returnerar CreateHumidityResult.
+    {
+        var humidityModel = new InsideHumidityModel // Omvandlar Dton till Model. Dto -> inkommande data. Model -> mätningen
+        {
+                DeviceId = humidityDto.DeviceId,
+                Type = humidityDto.Type,
+                Location = humidityDto.Location,
+                Value = humidityDto.Value,
+                Unit = humidityDto.Unit,
+                Timestamp = humidityDto.Timestamp
+        };
+
+        _repository.Add(humidityModel); // anropar Repositoryt
+
+        return new CreateHumidityResult // returnerar resultatet.
+            (
+            ResultStatusHTTP.Created, humidityModel
+
+            );
+    }
+
 }

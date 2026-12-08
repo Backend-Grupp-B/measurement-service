@@ -7,19 +7,21 @@ namespace InsideHumidityModule.Repositories;
 
 public class InsideHumidityRepository : IHumidityRepository
 {
-    private readonly List<InsideHumidityModel> _humidity = [];
+    private readonly List<InsideHumidityModel> _humidity = []; // Här skapas en lista av InsideHumidityModel som heter _humidity
 
-    public bool Add(InsideHumidityModel humiditymodel)
+    public void AddHumidity(InsideHumidityModel humidityModel) //själva metoden för att lägga till ett objekt i _humidity listan.
+                                                               //Byttes från bool till void, som var i videon pga att servicen hanterar om operationen lyckades eller inte.
+                                                               //En extra kontroll som inte tillför någon information. För att bool ska vara motiverat skulle det behövas en regel exempelvis
+                                                               //om det bara får finnas 1000 då kan vi få ett false. I den implementation som är just nu ska den bara lägga till objektet i listan vilket alltid kommer va true.  
     {
-        _humidity.Add(humiditymodel);
-        return true;
+        _humidity.Add(humidityModel);
 
     }
 
     public IReadOnlyCollection<InsideHumidityModel> GetAll()
     {
 
-        return _humidity;
+        return _humidity.ToList(); // returnerar en kopia av listan. Samma sak som med.copy() i python
 
     }
 }
