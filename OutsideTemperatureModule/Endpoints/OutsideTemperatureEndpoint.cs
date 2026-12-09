@@ -25,10 +25,16 @@ public static class OutsideTemperatureEndpoints
     {
         var result = service.SaveTemperature(temperatureDto);
 
-        return Results.Created(
-            "/api/measurements/outside/temperature",
-            result.OutsideTemperatureModel
-        );
+        return result.Status switch
+        {
+            ResultStatusHTTP.Created => Results.Created(
+                "/api/measurements/outside/temperature",
+                result.OutsideTemperatureModel),
+
+            ResultStatusHTTP.Invalid => Results.BadRequest("Invalid temperature data."),
+
+            _ => Results.StatusCode(500)
+        };
     }
 
     private static IResult GetTemperature(IOutsideTemperatureService service)
