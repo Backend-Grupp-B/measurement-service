@@ -1,10 +1,18 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using OutsideTemperatureModule.Models;
 
-namespace OutsideTemperatureModule.Repositories
+namespace OutsideTemperatureModule.Repositories;
+
+public class OutsideTemperatureRepository : IOutsideTemperatureRepository
 {
-    internal class OutsideTemperatureRepository
+    private readonly List<OutsideTemperatureModel> _temperatures = [];
+
+    public void AddTemperature(OutsideTemperatureModel temperatureModel)
     {
+        _temperatures.Add(temperatureModel);
+    }
+
+    public OutsideTemperatureModel? GetLatestTemperature()
+    {
+        return _temperatures.LastOrDefault();
     }
 }
