@@ -1,16 +1,25 @@
-﻿namespace OutsideTemperatureModule.Models;
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace OutsideTemperatureModule.Models;
 
 public class CreateOutsideTemperatureDto
 {
+    [Required(ErrorMessage = "DeviceId is required.")]
     public string DeviceId { get; set; } = string.Empty;
 
-    public string? Type { get; set; }
+    [Required(ErrorMessage = "Type is required.")]
+    public string Type { get; set; } = string.Empty;
 
-    public string? Location { get; set; }
+    [Required(ErrorMessage = "Location is required.")]
+    public string Location { get; set; } = string.Empty;
 
+    [Required(ErrorMessage = "Value is required.")]
+    // Ingen Range eftersom utomhustemperaturen får vara negativ.
     public decimal Value { get; set; }
 
+    [Required(ErrorMessage = "Unit is required.")]
     public string Unit { get; set; } = string.Empty;
 
-    public DateTimeOffset Timestamp { get; set; }
+    [Required(ErrorMessage = "Timestamp is required.")]
+    public DateTimeOffset? Timestamp { get; set; }
 }
