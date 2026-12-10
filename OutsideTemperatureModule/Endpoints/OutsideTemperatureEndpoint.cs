@@ -14,6 +14,8 @@ public static class OutsideTemperatureEndpoints
 
         group.MapPost("", PostTemperature);
         group.MapGet("", GetTemperature);
+        group.MapGet("/all", GetAllTemperature);
+
 
         return endpoints;
     }
@@ -28,6 +30,13 @@ public static class OutsideTemperatureEndpoints
     private static IResult GetTemperature(IOutsideTemperatureService service)
     {
         var result = service.GetLatestTemperature();
+        return Results.Ok(result);
+
+    }
+
+    private static IResult GetAllTemperature(IOutsideTemperatureService service)
+    {
+        var result = service.GetAllOutsideTemperature();
         return Results.Ok(result);
 
     }
