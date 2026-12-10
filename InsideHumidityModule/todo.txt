@@ -1,10 +1,5 @@
 ﻿
 
-Lägga till Kommentarer på alla blad.
-Lägga till validering i servicen
-Get latest funktion.
-
-
 Dto för att skicka information <- Uppkom i fråga gällande var valideringen för InsideHumidityModel borde finnas.
 
 [Required] fungerar endast pga builder.services.AddValidation();
@@ -14,6 +9,7 @@ Service: - taget från .Net för högpresterande REST-API:er och moderna mikrotj
 Service -> InsideHumidityService
 -SaveHumidity
 -GetAllHumidity order?
+-GetLatestHumidity
 
 IService -> IHumidityService
 
@@ -22,6 +18,7 @@ Repository: - taget från .Net för högpresterande REST-API:er och moderna mikr
 Repository -> InsideHumidityRepository
 -AddHumidity
 -GetAllHumidity
+-GetLatestHumidity
 
 Irepository -> IHumidityRepository
 
@@ -54,29 +51,3 @@ app.MapInsideHumidityEndpoints
 builder.services.AddSingleton<IHumidityRepository, InsideHumidityRepository>();
 
 builder.services.AddScoped<IHumidityService, InsideHumidityService>();
-
-
-        if (string.IsNullOrWhiteSpace(humidityDto.DeviceId))
-        {
-            return new CreateHumidityResult(ResultStatusHTTP.Invalid);
-        }
-
-        if (humidityDto.Type != "temperature")
-        {
-            return new CreateHumidityResult(ResultStatusHTTP.Invalid);
-        }
-
-        if (humidityDto.Location != "outside")
-        {
-            return new CreateHumidityResult(ResultStatusHTTP.Invalid);
-        }
-
-        if (humidityDto.Unit != "°C")
-        {
-            return new CreateHumidityResult(ResultStatusHTTP.Invalid);
-        }
-
-        if (!humidityDto.Timestamp.HasValue)
-        {
-            return new CreateHumidityResult(ResultStatusHTTP.Invalid);
-        }
