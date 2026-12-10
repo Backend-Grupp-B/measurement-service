@@ -7,4 +7,6 @@ public interface IOutsideTemperatureRepository
     void AddTemperature(OutsideTemperatureModel temperatureModel);
 
     OutsideTemperatureModel? GetLatestTemperature();
+
+    IReadOnlyCollection<OutsideTemperatureModel> GetAll();
 }
