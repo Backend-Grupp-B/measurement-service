@@ -3,7 +3,6 @@ using OutsideTemperatureModule.Services;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Routing;
-// Lägga till "using System;..."?
 
 namespace OutsideTemperatureModule.Endpoints;
 

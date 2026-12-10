@@ -3,6 +3,7 @@
 public record CreateTemperatureResult
 (
     ResultStatusHTTP Status,
+
     OutsideTemperatureModel? OutsideTemperatureModel = null
 );
 
