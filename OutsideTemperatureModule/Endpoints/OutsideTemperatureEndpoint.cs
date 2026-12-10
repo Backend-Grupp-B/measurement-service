@@ -13,8 +13,8 @@ public static class OutsideTemperatureEndpoints
         var group = endpoints.MapGroup("/api/measurements/outside/temperature");
 
         group.MapPost("", PostTemperature);
-        group.MapGet("", GetTemperature);
-        group.MapGet("/all", GetAllTemperature);
+        group.MapGet("/latest", GetTemperature);
+        group.MapGet("", GetAllTemperature);
 
 
         return endpoints;
