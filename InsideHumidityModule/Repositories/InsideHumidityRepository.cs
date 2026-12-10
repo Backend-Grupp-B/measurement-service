@@ -18,7 +18,12 @@ public class InsideHumidityRepository : IHumidityRepository // Interface skapad 
 
     }
 
-    public IReadOnlyCollection<InsideHumidityModel> GetAllHumidity()
+    public InsideHumidityModel? GetLatestHumidity() // Hämtar senaste humidity mätningen
+    {
+        return _humidity.OrderByDescending(H => H.Timestamp).FirstOrDefault(); //Orderbydescending sorterar listan från senaste till den äldsta. FirstOrDefault hämtar den första mätningen. Om listan är tom returneras null pga ?
+    }
+
+    public IReadOnlyCollection<InsideHumidityModel> GetAllHumidity() // Metoden för att hämta listan InsideHumidityModel. Collection för att man bara behöver läsa av listan och inte hämta specifika positioner.
     {
 
         return _humidity.ToList(); // returnerar en kopia av listan. Samma sak som med.copy() i python

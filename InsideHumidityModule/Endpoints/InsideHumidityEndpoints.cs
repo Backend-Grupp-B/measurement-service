@@ -36,9 +36,15 @@ public static class InsideHumidityEndpoints
     private static IResult GetLatestHumidity(IHumidityService service)
     {
         var result = service.GetLatestHumidity();
-        return Results.Ok(result);
 
+        if (result == null)
+        {
+            return Results.NotFound();
+        }
+
+        return Results.Ok(result);
     }
+
     private static IResult GetHumidity(IHumidityService service)
     {
         var result = service.GetAllHumidity();

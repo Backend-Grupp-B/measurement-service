@@ -9,16 +9,16 @@ namespace InsideHumidityModule.Services;
 
 public class InsideHumidityService : IHumidityService // Interface skapad efter att all funktionalitet är på plats med ctrl + .
 {
-    private readonly IHumidityRepository _repository; // Skapar ett fält som håller referensen till repositoryt.
+    private readonly IHumidityRepository _humidity; // Skapar ett fält som håller referensen till repositoryt.
 
     public InsideHumidityService(IHumidityRepository repository) // När service skapas får den Repositoryt skickat till sig.
     {
-        _repository = repository;
+        _humidity = repository;
     }
 
     public CreateHumidityResult SaveHumidity(CreateInsideHumidityDto humidityDto) // Servicen tar emot DTOn, returnerar CreateHumidityResult.
     {
-        var humidityModel = new InsideHumidityModel // Omvandlar Dton till Model. Dto -> inkommande data. Model -> mätningen
+        var humidityModel = new InsideHumidityModel // Omvandlar Dton till Model. Dto -> inkommande data. Model -> mätningen.
         {
             DeviceId = humidityDto.DeviceId,
             Type = humidityDto.Type,
@@ -28,17 +28,23 @@ public class InsideHumidityService : IHumidityService // Interface skapad efter 
             Timestamp = humidityDto.Timestamp
         };
 
-        _repository.AddHumidity(humidityModel); // anropar Repositoryt som tar över ansvaret för lagringen.
+        _humidity.AddHumidity(humidityModel); // anropar Repositoryt som tar över ansvaret för lagringen.
 
         return new CreateHumidityResult // returnerar resultatet. Service meddelar att mätningen registrerats.
             (
-            ResultStatusHTTP.Created, humidityModel
+            ResultStatusHTTP.Created, humidityModel // använder ResultatStatusHTTP och koden för created om humidityModel lagts till.
 
             );
     }
-    public IReadOnlyCollection<InsideHumidityModel> GetAllHumidity() //Metoden GetAllHumidity hämtar Ireadonlykollektionen (listan) InsideHumidityModel
+
+    public InsideHumidityModel? GetLatestHumidity() //Metoden för att hämta den senaste mätningen.
     {
-        return _repository.GetAllHumidity(); // returnerar _repository listan
+        return _humidity.GetLatestHumidity(); //Metoden för att hämta den senaste mätningen ifrån repositoryt _humidity.
+    }
+
+    public IReadOnlyCollection<InsideHumidityModel> GetAllHumidity() //Metoden GetAllHumidity hämtar Ireadonlykollektionen (listan) InsideHumidityModel.
+    {
+        return _humidity.GetAllHumidity(); // returnerar _humidity listan.
     }
 
 }
