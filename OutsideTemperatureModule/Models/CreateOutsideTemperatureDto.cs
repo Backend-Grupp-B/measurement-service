@@ -14,8 +14,8 @@ public class CreateOutsideTemperatureDto
     public string Location { get; set; } = string.Empty;
 
     [Required(ErrorMessage = "Value is required.")]
-    // Ingen Range eftersom utomhustemperaturen får vara negativ.
-    public decimal Value { get; set; }
+    [Range(-100, 100, ErrorMessage = "Temperature must be between -100 and 100.")]
+    public decimal? Value { get; set; }
 
     [Required(ErrorMessage = "Unit is required.")]
     public string Unit { get; set; } = string.Empty;
