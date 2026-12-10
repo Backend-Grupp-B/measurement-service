@@ -5,14 +5,10 @@ namespace OutsideTemperatureModule.Repositories;
 public class OutsideTemperatureRepository : IOutsideTemperatureRepository
 {
     private readonly List<OutsideTemperatureModel> _temperatures = [];
-    
-    public void AddTemperature(OutsideTemperatureModel temperatureModel)
-    {
-        var latestTemperature = _temperatures.LastOrDefault();
 
-        // Om temperaturen inte har förändrats, spara inte mätningen
-        if (latestTemperature != null &&
-            latestTemperature.Value == temperatureModel.Value)
+    public void AddTemperature(OutsideTemperatureModel temperatureModel) // Sparar bara en ny mätning om temperaturen har förändrats
+    {
+        if (_temperatures.Count > 0 && _temperatures.Last().Value == temperatureModel.Value)
         {
             return;
         }
