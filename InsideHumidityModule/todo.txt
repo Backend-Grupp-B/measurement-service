@@ -54,3 +54,29 @@ app.MapInsideHumidityEndpoints
 builder.services.AddSingleton<IHumidityRepository, InsideHumidityRepository>();
 
 builder.services.AddScoped<IHumidityService, InsideHumidityService>();
+
+
+        if (string.IsNullOrWhiteSpace(humidityDto.DeviceId))
+        {
+            return new CreateHumidityResult(ResultStatusHTTP.Invalid);
+        }
+
+        if (humidityDto.Type != "temperature")
+        {
+            return new CreateHumidityResult(ResultStatusHTTP.Invalid);
+        }
+
+        if (humidityDto.Location != "outside")
+        {
+            return new CreateHumidityResult(ResultStatusHTTP.Invalid);
+        }
+
+        if (humidityDto.Unit != "°C")
+        {
+            return new CreateHumidityResult(ResultStatusHTTP.Invalid);
+        }
+
+        if (!humidityDto.Timestamp.HasValue)
+        {
+            return new CreateHumidityResult(ResultStatusHTTP.Invalid);
+        }

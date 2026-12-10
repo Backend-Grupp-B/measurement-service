@@ -18,6 +18,44 @@ public class InsideHumidityService : IHumidityService // Interface skapad efter 
 
     public CreateHumidityResult SaveHumidity(CreateInsideHumidityDto humidityDto) // Servicen tar emot DTOn, returnerar CreateHumidityResult.
     {
+        //Validering:
+
+        //Kontrollerar att DeviceId inte är null, tom eller innehåller ebbart mellanslag.
+        if (string.IsNullOrWhiteSpace(humidityDto.DeviceId))
+        {
+            return new CreateHumidityResult(ResultStatusHTTP.Invalid);
+        }
+
+        //Kontrollerar att mätningens typ är humidity
+        if (humidityDto.Type != "humidity")
+        {
+            return new CreateHumidityResult(ResultStatusHTTP.Invalid);
+        }
+
+        //Kontrollerar att mätningen kommer från insidan
+        if (humidityDto.Location != "Inside")
+        {
+            return new CreateHumidityResult(ResultStatusHTTP.Invalid);
+        }
+
+        //Kontrollerar att luftfuktigheten ligger inom giltigt intervall
+        if (humidityDto.Value < 0 || humidityDto.Value > 100)
+        {
+            return new CreateHumidityResult(ResultStatusHTTP.Invalid);
+        }
+
+        //Kontrollerar att mätenheten är i procent
+        if (humidityDto.Unit != "%")
+        {
+            return new CreateHumidityResult(ResultStatusHTTP.Invalid);
+        }
+
+        //Kontrollerar att mätningen har en tidsstämpel
+        if (!humidityDto.Timestamp.HasValue) 
+        {
+            return new CreateHumidityResult(ResultStatusHTTP.Invalid);
+        }
+
         var humidityModel = new InsideHumidityModel // Omvandlar Dton till Model. Dto -> inkommande data. Model -> mätningen.
         {
             DeviceId = humidityDto.DeviceId,

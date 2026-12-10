@@ -14,7 +14,7 @@ public class CreateInsideHumidityDto
     [Required(ErrorMessage = "Location is required.")]
     public string Location { get; set; } = string.Empty;
 
-    [Required(ErrorMessage = "Value is required")]
+    [Required(ErrorMessage = "Value is required")]  // <- Används för att decimal kan vara null. Hade inte behövts om decimal inte kunde varit null. kom ihåg ?
     /*Luftfuktighet som kan vara mellan 0 och 100 därför används range, första värdet är det minsta, andra är max*/
     [Range(typeof(decimal), "0", "100", ErrorMessage = "Humidity must be between 0 and 100 percent.")]
     public decimal Value { get; set; }
