@@ -7,4 +7,9 @@ public interface IOutsideTemperatureService
     CreateTemperatureResult SaveTemperature(CreateOutsideTemperatureDto temperatureDto);
 
     OutsideTemperatureModel? GetLatestTemperature();
+
+    IReadOnlyCollection<OutsideTemperatureModel> GetAllOutsideTemperature();
 }
+
+
+    

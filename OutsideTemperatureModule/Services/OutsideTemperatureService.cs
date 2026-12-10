@@ -58,4 +58,9 @@ public class OutsideTemperatureService : IOutsideTemperatureService
     {
         return _repository.GetLatestTemperature();
     }
+
+    public IReadOnlyCollection<OutsideTemperatureModel> GetAllOutsideTemperature()
+    {
+        return _repository.GetAllOutsideTemperature();
+    }
 }

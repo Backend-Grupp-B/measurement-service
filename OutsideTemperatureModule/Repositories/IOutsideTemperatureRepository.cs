@@ -8,5 +8,6 @@ public interface IOutsideTemperatureRepository
 
     OutsideTemperatureModel? GetLatestTemperature();
 
-    IReadOnlyCollection<OutsideTemperatureModel> GetAll();
+    IReadOnlyCollection<OutsideTemperatureModel> GetAllOutsideTemperature();
+
 }
