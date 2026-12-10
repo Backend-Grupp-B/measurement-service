@@ -14,31 +14,26 @@ public class OutsideTemperatureService : IOutsideTemperatureService
 
     public CreateTemperatureResult SaveTemperature(CreateOutsideTemperatureDto temperatureDto)
     {
-        // Kontrollera att DeviceId finns
         if (string.IsNullOrWhiteSpace(temperatureDto.DeviceId))
         {
             return new CreateTemperatureResult(ResultStatusHTTP.Invalid);
         }
 
-        // Kontrollera mätningens typ
         if (temperatureDto.Type != "temperature")
         {
             return new CreateTemperatureResult(ResultStatusHTTP.Invalid);
         }
 
-        // Kontrollera att mätningen kommer utifrån
         if (temperatureDto.Location != "outside")
         {
             return new CreateTemperatureResult(ResultStatusHTTP.Invalid);
         }
 
-        // Kontrollera att rätt mätenhet används
         if (temperatureDto.Unit != "°C")
         {
             return new CreateTemperatureResult(ResultStatusHTTP.Invalid);
         }
 
-        // Kontrollera att tidpunkt finns
         if (!temperatureDto.Timestamp.HasValue)
         {
             return new CreateTemperatureResult(ResultStatusHTTP.Invalid);
