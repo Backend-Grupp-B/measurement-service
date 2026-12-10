@@ -4,8 +4,7 @@ namespace OutsideTemperatureModule.Services;
 
 public interface IOutsideTemperatureService
 {
-    CreateTemperatureResult SaveTemperature(
-        CreateOutsideTemperatureDto temperatureDto);
+    CreateTemperatureResult SaveTemperature(CreateOutsideTemperatureDto temperatureDto);
 
     OutsideTemperatureModel? GetLatestTemperature();
 }

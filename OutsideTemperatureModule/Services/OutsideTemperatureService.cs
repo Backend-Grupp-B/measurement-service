@@ -7,14 +7,12 @@ public class OutsideTemperatureService : IOutsideTemperatureService
 {
     private readonly IOutsideTemperatureRepository _repository;
 
-    public OutsideTemperatureService(
-        IOutsideTemperatureRepository repository)
+    public OutsideTemperatureService(IOutsideTemperatureRepository repository)
     {
         _repository = repository;
     }
 
-    public CreateTemperatureResult SaveTemperature(
-        CreateOutsideTemperatureDto temperatureDto)
+    public CreateTemperatureResult SaveTemperature(CreateOutsideTemperatureDto temperatureDto)
     {
         // Kontrollera att DeviceId finns
         if (string.IsNullOrWhiteSpace(temperatureDto.DeviceId))
@@ -46,7 +44,6 @@ public class OutsideTemperatureService : IOutsideTemperatureService
             return new CreateTemperatureResult(ResultStatusHTTP.Invalid);
         }
 
-        // Omvandlar DTO till Model
         var temperatureModel = new OutsideTemperatureModel
         {
             DeviceId = temperatureDto.DeviceId,
@@ -57,13 +54,9 @@ public class OutsideTemperatureService : IOutsideTemperatureService
             Timestamp = temperatureDto.Timestamp
         };
 
-        // Skicka mätningen till repository
         _repository.AddTemperature(temperatureModel);
 
-        return new CreateTemperatureResult(
-            ResultStatusHTTP.Created,
-            temperatureModel
-        );
+        return new CreateTemperatureResult(ResultStatusHTTP.Created,temperatureModel);
     }
 
     public OutsideTemperatureModel? GetLatestTemperature()
