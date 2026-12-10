@@ -18,6 +18,7 @@ public static class InsideHumidityEndpoints
 
         group.MapPost("", PostHumidity);
         group.MapGet("", GetHumidity);
+        group.MapGet("/latest", GetLatestHumidity);
 
         return endpoints;
     }
@@ -32,7 +33,12 @@ public static class InsideHumidityEndpoints
             );
         
     }
+    private static IResult GetLatestHumidity(IHumidityService service)
+    {
+        var result = service.GetLatestHumidity();
+        return Results.Ok(result);
 
+    }
     private static IResult GetHumidity(IHumidityService service)
     {
         var result = service.GetAllHumidity();

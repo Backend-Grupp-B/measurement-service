@@ -1,6 +1,13 @@
 ﻿
 
+Lägga till Kommentarer på alla blad.
+Lägga till validering i servicen
+Get latest funktion.
+
+
 Dto för att skicka information <- Uppkom i fråga gällande var valideringen för InsideHumidityModel borde finnas.
+
+[Required] fungerar endast pga builder.services.AddValidation();
 
 Service: - taget från .Net för högpresterande REST-API:er och moderna mikrotjänster
 

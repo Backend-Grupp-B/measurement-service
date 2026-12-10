@@ -36,9 +36,9 @@ public class InsideHumidityService : IHumidityService // Interface skapad efter 
 
             );
     }
-    public IReadOnlyCollection<InsideHumidityModel> GetAllHumidity()
+    public IReadOnlyCollection<InsideHumidityModel> GetAllHumidity() //Metoden GetAllHumidity hämtar Ireadonlykollektionen (listan) InsideHumidityModel
     {
-        return _repository.GetAllHumidity();
+        return _repository.GetAllHumidity(); // returnerar _repository listan
     }
 
 }
