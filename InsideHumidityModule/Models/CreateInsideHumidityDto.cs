@@ -1,7 +1,8 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
 namespace InsideHumidityModule.Models;
-
+// Required använd för vaildering. Fungerar pga builder.services.AddValidation(); i program.cs
+// DTO ska innehålla validering, Inte modellen. 
 public class CreateInsideHumidityDto
 {
     [Required(ErrorMessage = "DeviceId is required.")]
