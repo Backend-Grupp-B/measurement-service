@@ -15,4 +15,11 @@ public class OutsideTemperatureRepository : IOutsideTemperatureRepository
     {
         return _temperatures.LastOrDefault();
     }
+
+    public IReadOnlyCollection<OutsideTemperatureModel> GetAllOutsideTemperature()
+    {
+
+        return _temperatures.ToList();
+    }
+
 }
