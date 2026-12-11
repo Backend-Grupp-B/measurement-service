@@ -1,0 +1,12 @@
+﻿namespace OutsideTemperatureModule.Models;
+
+public enum ResultStatusHTTP
+{
+    Ok = 200,
+    Created = 201,
+    Invalid = 400,
+    Not_Found = 404,
+    Already_Exist = 409,
+    Failed = 500,
+}
+
