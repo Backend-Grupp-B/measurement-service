@@ -1,5 +1,11 @@
+using OutsideTemperatureModule.Repositories;
+using OutsideTemperatureModule.Services;
+using OutsideTemperatureModule.Endpoints;
+
 var builder = WebApplication.CreateBuilder(args);
 
+builder.Services.AddSingleton<IOutsideTemperatureRepository, OutsideTemperatureRepository>();
+builder.Services.AddScoped<IOutsideTemperatureService, OutsideTemperatureService>();
 builder.Services.AddValidation();
 builder.Services.AddOpenApi();
 builder.Services.AddCors(x =>
@@ -20,9 +26,9 @@ builder.Services.AddCors(x =>
 
 var app = builder.Build();
 
+app.MapOutsideTemperatureEndpoints();
 app.UseHttpsRedirection();
 app.UseCors();
-app.UseAuthorization();
 app.MapOpenApi();
 
 app.Run();

@@ -1,4 +1,6 @@
 <Solution>
-  <Folder Name="/Modules/" />
+  <Folder Name="/Modules/">
+    <Project Path="OutsideTemperatureModule/OutsideTemperatureModule.csproj" Id="b9a66d74-e596-4f68-8f9f-60ad1be1b64a" />
+  </Folder>
   <Project Path="MeasurementService.api/MeasurementService.api.csproj" />
 </Solution>
