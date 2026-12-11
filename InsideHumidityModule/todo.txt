@@ -1,0 +1,53 @@
+﻿
+
+Dto för att skicka information <- Uppkom i fråga gällande var valideringen för InsideHumidityModel borde finnas.
+
+[Required] fungerar endast pga builder.services.AddValidation();
+
+Service: - taget från .Net för högpresterande REST-API:er och moderna mikrotjänster
+
+Service -> InsideHumidityService
+-SaveHumidity
+-GetAllHumidity order?
+-GetLatestHumidity
+
+IService -> IHumidityService
+
+Repository: - taget från .Net för högpresterande REST-API:er och moderna mikrotjänster
+
+Repository -> InsideHumidityRepository
+-AddHumidity
+-GetAllHumidity
+-GetLatestHumidity
+
+Irepository -> IHumidityRepository
+
+Resultat: taget från lektion
+
+- CreateHumidityResult -> ResultStatusHTTP ->
+-- ResultStatusHTTP Status, <- Skickar status som finns i ResultStatusHTTP
+-- InsideHumidityModel? InsideHumidityModel = null <- returnerar InsideHumidityModel som oxå kan vara null, tomt.
+
+
+- GetHumidityResult -> ResultStatusHTTP ->
+--
+--
+
+
+- ResultatStatusHTTP <- HTTPkoder som kan vara relevanta för projektet. 
+--Found = 200,
+--Created = 201,
+--Invalid = 400,
+--Not_Found = 404,
+--Already_Exists = 409,
+--Failed = 500,
+
+
+
+Lägga till dependencies i program
+
+app.MapInsideHumidityEndpoints
+
+builder.services.AddSingleton<IHumidityRepository, InsideHumidityRepository>();
+
+builder.services.AddScoped<IHumidityService, InsideHumidityService>();

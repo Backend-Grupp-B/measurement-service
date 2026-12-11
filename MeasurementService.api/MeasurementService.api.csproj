@@ -11,6 +11,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\InsideHumidityModule\InsideHumidityModule.csproj" />
     <ProjectReference Include="..\OutsideTemperatureModule\OutsideTemperatureModule.csproj" />
   </ItemGroup>
 
