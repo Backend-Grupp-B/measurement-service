@@ -22,7 +22,6 @@ var app = builder.Build();
 
 app.UseHttpsRedirection();
 app.UseCors();
-app.UseAuthorization();
 app.MapOpenApi();
 
 app.Run();
