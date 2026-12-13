@@ -1,10 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿namespace InsideTemperatureModule.Modules;
 
-namespace InsideTemperatureModule.Modules
+public class InsideTemperatureModules
 {
-    internal class InsideTemperatureModules
-    {
-    }
-}
+    public string DeviceId { get; set; } = string.Empty;
+    public string Type { get; set; } = string.Empty;
+    public string Location { get; set; } = string.Empty;
+    public decimal Value { get; set; }
+    public string Unit { get; set; } = string.Empty;
+    public DateTimeOffset Timestamp { get; set; }
+} 

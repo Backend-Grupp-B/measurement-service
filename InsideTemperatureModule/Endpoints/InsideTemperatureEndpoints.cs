@@ -1,6 +1,11 @@
-﻿namespace InsideTemperatureModule.Endpoints
+﻿namespace InsideTemperatureModule.Endpoints;
+
+public static class InsideTemperatureEndpoints
 {
-    internal class InsideTemperatureEndpoints
+    public static IEndpointRouteBuilder MapinsideTemperatureEndpoints(this IEndpointRouteBuilder endpoints) 
     {
+        return endpoints;
+    
     }
+
 }
