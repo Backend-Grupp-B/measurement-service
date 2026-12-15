@@ -1,4 +1,4 @@
-﻿using InsideTemperatureModule.Modules;
+﻿using InsideTemperatureModule.Models;
 using InsideTemperatureModule.Services;
 
 
