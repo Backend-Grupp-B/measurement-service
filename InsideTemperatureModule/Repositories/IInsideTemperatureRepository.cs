@@ -2,7 +2,7 @@
 
 namespace InsideTemperatureModule.Repositories;
 
-public internal IInsideTemperatureRepository
+public interface  IInsideTemperatureRepository
 {
     void AddTemperature(InsideTemperatureModel temperaturemodel);
     InsideTemperatureModel? GetLatestTemperature();
