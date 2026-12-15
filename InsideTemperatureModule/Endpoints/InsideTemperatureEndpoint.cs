@@ -4,7 +4,7 @@ using InsideTemperatureModule.Services;
 
 namespace InsideTemperatureModule.Endpoints;
 
-public static class InsideTemperatureEndpoints
+public static class InsideTemperatureEndpoint
 {
     public static IEndpointRouteBuilder MapInsideTemperatureEndpoints(this IEndpointRouteBuilder endpoints) 
     {

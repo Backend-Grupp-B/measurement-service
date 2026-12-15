@@ -4,7 +4,7 @@ using System.Text;
 
 namespace InsideTemperatureModule.Services
 {
-    internal class InsideTemperatureServices
+    internal class InsideTemperatureService
     {
     }
 }
