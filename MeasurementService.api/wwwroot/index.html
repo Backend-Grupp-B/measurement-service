@@ -1,10 +1,77 @@
 ﻿<!DOCTYPE html>
-<html>
+<html lang="sv">
 <head>
-    <meta charset="utf-8" />
-    <title></title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sensor Dashboard</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <main class="dashboard">
+        <header class="header">
+            <div>
+                <p class="eyebrow">MEASUREMENT SERVICE</p>
+                <h1>Sensor Dashboard</h1>
+                <p class="subtitle">Översikt över de senaste sensormätningarna</p>
+            </div>
+            <div class="connection" id="connection-status">
+                <span class="status-dot"></span>
+                <span id="connection-label">Ansluter till API</span>
+            </div>
+        </header>
 
+        <section class="sensor-grid" aria-label="Senaste mätvärden">
+            <article class="sensor-card">
+                <div class="card-top">
+                    <div class="sensor-icon temperature-icon" aria-hidden="true">°</div>
+                    <span class="sensor-category">INOMHUS</span>
+                </div>
+                <h2>Innetemperatur</h2>
+                <div class="measurement">
+                    <span class="value" id="inside-temperature-value">--</span>
+                    <span class="unit" id="inside-temperature-unit">°C</span>
+                </div>
+                <p class="device" id="inside-temperature-device">Sensor: --</p>
+                <p class="timestamp" id="inside-temperature-time">Inväntar mätdata</p>
+                <p class="card-status loading" id="inside-temperature-status">Hämtar mätning...</p>
+            </article>
+
+            <article class="sensor-card">
+                <div class="card-top">
+                    <div class="sensor-icon humidity-icon" aria-hidden="true">%</div>
+                    <span class="sensor-category">INOMHUS</span>
+                </div>
+                <h2>Luftfuktighet</h2>
+                <div class="measurement">
+                    <span class="value" id="humidity-value">--</span>
+                    <span class="unit" id="humidity-unit">%</span>
+                </div>
+                <p class="device" id="humidity-device">Sensor: --</p>
+                <p class="timestamp" id="humidity-time">Inväntar mätdata</p>
+                <p class="card-status loading" id="humidity-status">Hämtar mätning...</p>
+            </article>
+
+            <article class="sensor-card">
+                <div class="card-top">
+                    <div class="sensor-icon outside-icon" aria-hidden="true">°</div>
+                    <span class="sensor-category">UTOMHUS</span>
+                </div>
+                <h2>Utetemperatur</h2>
+                <div class="measurement">
+                    <span class="value" id="outside-temperature-value">--</span>
+                    <span class="unit" id="outside-temperature-unit">°C</span>
+                </div>
+                <p class="device" id="outside-temperature-device">Sensor: --</p>
+                <p class="timestamp" id="outside-temperature-time">Inväntar mätdata</p>
+                <p class="card-status loading" id="outside-temperature-status">Hämtar mätning...</p>
+            </article>
+        </section>
+
+        <footer class="footer">
+            <span>Uppdateras automatiskt var <strong>5:e sekund</strong></span>
+            <span id="last-refresh">Senaste kontroll: --</span>
+        </footer>
+    </main>
+    <script src="script.js"></script>
 </body>
 </html>

@@ -1,2 +1,231 @@
-﻿body {
+﻿* {
+    box-sizing: border-box;
+}
+
+:root {
+    color-scheme: light;
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    color: #172033;
+    background: #f3f6fa;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+}
+
+.dashboard {
+    width: min(1120px, calc(100% - 40px));
+    margin: 0 auto;
+    padding: 64px 0;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 36px;
+}
+
+.eyebrow {
+    margin: 0 0 10px;
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 0.16em;
+}
+
+h1 {
+    margin: 0;
+    font-size: clamp(30px, 5vw, 42px);
+    letter-spacing: -0.04em;
+}
+
+.subtitle {
+    margin: 10px 0 0;
+    color: #64748b;
+    font-size: 15px;
+}
+
+.connection {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    flex-shrink: 0;
+    padding: 10px 14px;
+    border: 1px solid #dce5e1;
+    border-radius: 999px;
+    background: #fff;
+    color: #526174;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.status-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #e5a13a;
+}
+
+.connection.online .status-dot {
+    background: #16a36a;
+    box-shadow: 0 0 0 4px #16a36a1c;
+}
+
+.connection.offline .status-dot {
+    background: #dc5656;
+    box-shadow: 0 0 0 4px #dc56561c;
+}
+
+.sensor-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.sensor-card {
+    min-width: 0;
+    padding: 26px;
+    border: 1px solid #e4eaf1;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 8px 28px #1e293b08;
+}
+
+.card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 26px;
+}
+
+.sensor-icon {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    border-radius: 13px;
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.temperature-icon {
+    color: #bd7624;
+    background: #fff2df;
+}
+
+.humidity-icon {
+    color: #247db5;
+    background: #e6f4ff;
+}
+
+.outside-icon {
+    color: #477a9d;
+    background: #eaf3f8;
+}
+
+.sensor-category {
+    color: #8793a4;
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 0.13em;
+}
+
+h2 {
+    margin: 0;
+    color: #475569;
+    font-size: 15px;
+    font-weight: 650;
+}
+
+.measurement {
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+    margin: 13px 0 18px;
+    white-space: nowrap;
+}
+
+.value {
+    color: #142033;
+    font-size: clamp(38px, 5vw, 52px);
+    font-weight: 720;
+    letter-spacing: -0.055em;
+    font-variant-numeric: tabular-nums;
+}
+
+.unit {
+    color: #64748b;
+    font-size: 20px;
+    font-weight: 550;
+}
+
+.device, .timestamp {
+    overflow-wrap: anywhere;
+    margin: 7px 0;
+    color: #718096;
+    font-size: 12px;
+}
+
+.card-status {
+    min-height: 18px;
+    margin: 18px 0 0;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+    .card-status.success {
+        color: #16845a;
+    }
+
+    .card-status.error {
+        color: #c04444;
+    }
+
+    .card-status.loading {
+        color: #8a96a7;
+    }
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 22px;
+    color: #7b8797;
+    font-size: 12px;
+}
+
+    .footer strong {
+        color: #536174;
+    }
+
+@media (max-width: 800px) {
+    .dashboard {
+        padding: 38px 0;
+    }
+
+    .sensor-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sensor-card {
+        padding: 22px;
+    }
+
+    .header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 480px) {
+    .dashboard {
+        width: min(100% - 28px, 520px);
+    }
+
+    .footer {
+        flex-direction: column;
+    }
 }
