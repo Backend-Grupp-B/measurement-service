@@ -5,6 +5,6 @@ namespace InsideTemperatureModule.Services;
 public interface IInsideTemperatureService
 {
     CreateTemperatureResult SaveTemperature(CreateInsideTemperatureDto temperatureDto);
-    InsideTemperatureModel? GetLatestTemperatur();
+    InsideTemperatureModel? GetLatestTemperature();
     IReadOnlyCollection<InsideTemperatureModel> GetAllInsideTemperature();
 }
