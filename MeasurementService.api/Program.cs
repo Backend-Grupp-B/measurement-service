@@ -1,5 +1,11 @@
+using InsideTemperatureModule.Endpoints;
+using InsideTemperatureModule.Repositories;
+using InsideTemperatureModule.Services;
+
 var builder = WebApplication.CreateBuilder(args);
 
+builder.Services.AddSingleton<IInsideTemperatureRepository, InsideTemperatureRepository>();
+builder.Services.AddScoped<IInsideTemperatureService, InsideTemperatureService>();
 builder.Services.AddValidation();
 builder.Services.AddOpenApi();
 builder.Services.AddCors(x =>
@@ -20,6 +26,7 @@ builder.Services.AddCors(x =>
 
 var app = builder.Build();
 
+app.MapInsideTemperatureEndpoints();
 app.UseHttpsRedirection();
 app.UseCors();
 app.MapOpenApi();

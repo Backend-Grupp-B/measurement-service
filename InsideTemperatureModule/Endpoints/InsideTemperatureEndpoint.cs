@@ -12,14 +12,32 @@ public static class InsideTemperatureEndpoint
     {
        var group = endpoints.MapGroup("/api/measurements/inside/temperature");
 
-       group.MapPost("", PostMeasurement);
-
+       group.MapPost("", PostTemperature);
+       group.MapGet("/latest", GetTemperature);
+       group.MapGet("", GetAllTemperature);
+           
        return endpoints;
     
     }
 
-    private static IResult PostMeasurement(InsideTemperatureModel measurement)
+    private static IResult PostTemperature(CreateInsideTemperatureDto temperatureDto, IInsideTemperatureService service)
     {
-       return Results.Ok();
+        var result = service.SaveTemperature(temperatureDto);
+        return Results.Created("/api/measurements/inside/temperature", result.InsideTemperatureModel);
+
     }
+
+    private static IResult GetTemperature(IInsideTemperatureService service)
+    {
+        var result = service.GetLatestTemperatur();
+        return Results.Ok(result);
+    }
+
+    private static IResult GetAllTemperature(IInsideTemperatureService service)
+    {
+        var result = service.GetAllInsideTemperature();
+        return Results.Ok(result);
+    }
+
+
 }
