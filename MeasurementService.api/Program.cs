@@ -30,6 +30,9 @@ builder.Services.AddCors(x =>
 
 var app = builder.Build();
 
+app.UseDefaultFiles();
+app.UseStaticFiles();
+
 app.MapInsideHumidityEndpoints();
 app.MapOutsideTemperatureEndpoints();
 app.MapInsideTemperatureEndpoints();
