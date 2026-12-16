@@ -1,13 +1,13 @@
 ﻿/*
  * Ange adressen till er ASP.NET Core API här.
- * Exempel: "https://localhost:7001"
+ * Exempel: "https://localhost:5000"
  *
  * Använd samma port och protokoll som API:et visar när ni startar projektet.
  * Lämna tom sträng om dashboarden serveras från samma origin som API:et.
  */
-const API_BASE_URL = "https://localhost:7001";
+const API_BASE_URL = "https://localhost:5000";
 
-const REFRESH_INTERVAL_MS = 5000;
+const REFRESH_INTERVAL_MS = 60000;
 
 const sensors = [
     {
