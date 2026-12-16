@@ -33,7 +33,7 @@ public class InsideHumidityService : IHumidityService // Interface skapad efter 
         }
 
         //Kontrollerar att mätningen kommer från insidan
-        if (humidityDto.Location != "Inside")
+        if (humidityDto.Location != "inside")
         {
             return new CreateHumidityResult(ResultStatusHTTP.Invalid);
         }
