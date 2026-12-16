@@ -10,7 +10,7 @@ public static class InsideTemperatureEndpoint
 {
     public static IEndpointRouteBuilder MapInsideTemperatureEndpoints(this IEndpointRouteBuilder endpoints)
     {
-       var group = endpoints.MapGroup("/api/measurements/inside/Temperature");
+       var group = endpoints.MapGroup("/api/measurements/inside/temperature");
 
        group.MapPost("", PostMeasurement);
 
@@ -20,6 +20,6 @@ public static class InsideTemperatureEndpoint
 
     private static IResult PostMeasurement(InsideTemperatureModel measurement)
     {
-       return Results.ok();
+       return Results.Ok();
     }
 }
