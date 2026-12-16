@@ -4,7 +4,6 @@ using InsideHumidityModule.Services;
 using OutsideTemperatureModule.Repositories;
 using OutsideTemperatureModule.Services;
 using OutsideTemperatureModule.Endpoints;
-
 using InsideTemperatureModule.Endpoints;
 using InsideTemperatureModule.Repositories;
 using InsideTemperatureModule.Services;
@@ -23,7 +22,6 @@ builder.Services.AddCors(x =>
 {
     x.AddDefaultPolicy(policy =>
     {
-
         policy.AllowAnyOrigin();
         policy.AllowAnyMethod();
         policy.AllowAnyHeader();

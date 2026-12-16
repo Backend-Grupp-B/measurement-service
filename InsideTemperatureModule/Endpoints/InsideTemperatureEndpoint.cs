@@ -29,7 +29,7 @@ public static class InsideTemperatureEndpoint
 
     private static IResult GetTemperature(IInsideTemperatureService service)
     {
-        var result = service.GetLatestTemperatur();
+        var result = service.GetLatestTemperature();
         return Results.Ok(result);
     }
 
