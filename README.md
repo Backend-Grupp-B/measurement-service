@@ -73,20 +73,50 @@ API:t erbjuder funktionalitet för att:
 
 Projektet är uppdelat i moduler och lager för att separera ansvar och underlätta utveckling och testning.
 
+```text
+MeasurementService/
+├── Modules/
+│   ├── InsideHumidityModule/
+│   │   ├── Endpoints/
+│   │   ├── Models/
+│   │   ├── Repositories/
+│   │   └── Services/
+│   │
+│   ├── InsideTemperatureModule/
+│   │   ├── Endpoints/
+│   │   ├── Models/
+│   │   ├── Repositories/
+│   │   └── Services/
+│   │
+│   └── OutsideTemperatureModule/
+│       ├── Endpoints/
+│       ├── Models/
+│       ├── Repositories/
+│       └── Services/
+│
+└── MeasurementService.api/
+    └── Program.cs
+```
+
 Exempel på modulstruktur:
 
 ```text
 InsideHumidityModule/
 ├── Endpoints/
 │   └── InsideHumidityEndpoints.cs
+│
 ├── Models/
-│   ├── InsideHumidityModel.cs
+│   ├── CreateHumidityResult.cs
 │   ├── CreateInsideHumidityDto.cs
-│   └── CreateHumidityResult.cs
+│   ├── InsideHumidityModel.cs
+│   └── ResultStatusHTTP.cs
+│
 ├── Repositories/
 │   ├── IHumidityRepository.cs
 │   └── InsideHumidityRepository.cs
+│
 └── Services/
+    ├── IHumidityService.cs
     └── InsideHumidityService.cs
 ```
 
