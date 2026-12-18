@@ -266,7 +266,13 @@ Möjliga framtida förbättringar:
 - Utöka dashboardens funktionalitet.
 - Implementera ytterligare mätområden.
 
-## 12. Projektmedlemmar
+## 12. Användning av AI
+
+Under projektets gång har gruppen använt AI som ett stöd i utvecklingsarbetet. AI har främst använts för att få hjälp med felsökning, förståelse av kod, förslag på lösningar och förbättringar av kodstruktur. Det har även använts som stöd vid dokumentation och formulering av testfall.
+
+All kod och alla förslag har granskats och anpassats av gruppmedlemmarna. AI har fungerat som ett hjälpmedel i arbetet, men gruppen ansvarar själva för projektets implementation och slutresultat.
+
+## 13. Projektmedlemmar
 
 - [Namn / ansvar]
 - [Namn / ansvar]
