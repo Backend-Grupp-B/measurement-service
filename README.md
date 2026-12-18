@@ -208,27 +208,7 @@ API:ts adress och port anges i projektets konfiguration.
 4. Starta dashboarden.
 5. Kontrollera att mätdata skickas och hämtas korrekt.
 
-## 8. Testning
-
-Projektet testas för att verifiera att API:t fungerar enligt krav och förväntat beteende.
-
-Testningen omfattar exempelvis:
-
-- Giltiga mätningar kan skickas och sparas.
-- Ogiltiga mätvärden avvisas.
-- Felaktig typ, plats eller enhet avvisas.
-- GET-anrop returnerar sparad data.
-- GET latest returnerar den senaste mätningen.
-- API:t hanterar tom lagring korrekt.
-- Relay-applikationen kan skicka data till API:t.
-- Dashboarden kan hämta och presentera data.
-
-### Testverktyg
-
-- [Postman / annat API-testverktyg]
-- [Eventuella automatiserade testverktyg]
-
-## 9. Lagring
+## 8. Lagring
 
 Projektets nuvarande lagringslösning använder in-memory storage.
 
@@ -236,7 +216,7 @@ Mätningar lagras i applikationens minne och finns tillgängliga så länge API-
 
 **Observera:** Data försvinner när API:t startas om. Ingen permanent databas används i den nuvarande implementationen.
 
-## 10. Felsökning
+## 9. Felsökning
 
 | Problem | Möjlig orsak |
 |---|---|
@@ -247,7 +227,7 @@ Mätningar lagras i applikationens minne och finns tillgängliga så länge API-
 | Dashboard visar API ej tillgängligt | Statuskontrollen kan misslyckas eller API:ts health endpoint saknas/fungerar inte |
 | Mätningar försvinner efter omstart | API:t använder in-memory storage |
 
-## 11. Vidareutveckling
+## 10. Vidareutveckling
 
 Möjliga framtida förbättringar:
 
@@ -258,13 +238,13 @@ Möjliga framtida förbättringar:
 - Utöka dashboardens funktionalitet.
 - Implementera ytterligare mätområden.
 
-## 12. Användning av AI
+## 11. Användning av AI
 
 Under projektets gång har gruppen använt AI som ett stöd i utvecklingsarbetet. AI har främst använts för att få hjälp med felsökning, förståelse av kod, förslag på lösningar och förbättringar av kodstruktur. Det har även använts som stöd vid dokumentation och formulering av testfall.
 
 All kod och alla förslag har granskats och anpassats av gruppmedlemmarna. AI har fungerat som ett hjälpmedel i arbetet, men gruppen ansvarar själva för projektets implementation och slutresultat.
 
-## 13. Projektmedlemmar
+## 12. Projektmedlemmar
 
 - Hans Turner/ Inside-Humidity
 - Isabelle Persson / Outside-Temperature
