@@ -61,13 +61,13 @@ API:t erbjuder funktionalitet för att:
 
 - C#
 - ASP.NET Core
-- .NET [version]
+- .NET [11]
 - REST API
 - HTTP / HTTPS
 - JSON
 - MQTT
-- [Dashboardens teknikstack]
-- [Relay-applikationens teknikstack]
+- Dashboard - Html, CSS, JScript
+- Relay-applikation - C#, .NET
 
 ## 5. Projektstruktur
 
