@@ -216,35 +216,23 @@ Mätningar lagras i applikationens minne och finns tillgängliga så länge API-
 
 **Observera:** Data försvinner när API:t startas om. Ingen permanent databas används i den nuvarande implementationen.
 
-## 9. Felsökning
-
-| Problem | Möjlig orsak |
-|---|---|
-| API:t kan inte nås | API:t är inte startat eller fel adress/port används |
-| GET returnerar 404 | Ingen mätning finns sparad eller endpointen är felaktig |
-| POST returnerar 400 | Inkommande data uppfyller inte valideringskraven |
-| Dashboard visar inga värden | API-anropet misslyckas, data saknas eller dashboarden hanterar svaret fel |
-| Dashboard visar API ej tillgängligt | Statuskontrollen kan misslyckas eller API:ts health endpoint saknas/fungerar inte |
-| Mätningar försvinner efter omstart | API:t använder in-memory storage |
-
-## 10. Vidareutveckling
+## 9. Vidareutveckling
 
 Möjliga framtida förbättringar:
 
 - Införa permanent databaslagring.
-- Utveckla en separat health endpoint.
-- Utöka automatiserad testning.
+- Automatiserad testning.
 - Förbättra felhantering och loggning.
 - Utöka dashboardens funktionalitet.
 - Implementera ytterligare mätområden.
 
-## 11. Användning av AI
+## 10. Användning av AI
 
 Under projektets gång har gruppen använt AI som ett stöd i utvecklingsarbetet. AI har främst använts för att få hjälp med felsökning, förståelse av kod, förslag på lösningar och förbättringar av kodstruktur. Det har även använts som stöd vid dokumentation och formulering av testfall.
 
 All kod och alla förslag har granskats och anpassats av gruppmedlemmarna. AI har fungerat som ett hjälpmedel i arbetet, men gruppen ansvarar själva för projektets implementation och slutresultat.
 
-## 12. Projektmedlemmar
+## 11. Projektmedlemmar
 
 - Hans Turner/ Inside-Humidity
 - Isabelle Persson / Outside-Temperature
