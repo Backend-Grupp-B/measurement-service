@@ -191,8 +191,7 @@ För luftfuktighet är det tillåtna värdeintervallet 0–100 procent.
 ### Hämta projektet
 
 ```bash
-git clone [repository-url]
-cd [project-directory]
+git clone https://github.com/Backend-Grupp-B/measurement-service.git
 ```
 
 ### Starta API:t
