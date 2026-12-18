@@ -198,14 +198,6 @@ git clone https://github.com/Backend-Grupp-B/measurement-service.git
 
 Öppna lösningen i Visual Studio och starta API-projektet.
 
-Alternativt via terminal:
-
-```bash
-dotnet restore
-dotnet build
-dotnet run --project [API-project-path]
-```
-
 API:ts adress och port anges i projektets konfiguration.
 
 ### Starta övriga komponenter
