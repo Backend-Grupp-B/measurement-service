@@ -23,8 +23,10 @@ public static class InsideTemperatureEndpoint
     private static IResult PostTemperature(CreateInsideTemperatureDto temperatureDto, IInsideTemperatureService service)
     {
         var result = service.SaveTemperature(temperatureDto);
-        return Results.Created("/api/measurements/inside/temperature", result.InsideTemperatureModel);
 
+        return result.Status == ResultStatusHTTP.Created
+            ? Results.Created("/api/measurements/inside/temperature", result.InsideTemperatureModel)
+            : Results.BadRequest();
     }
 
     private static IResult GetTemperature(IInsideTemperatureService service)

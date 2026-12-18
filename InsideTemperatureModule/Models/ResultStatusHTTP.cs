@@ -8,5 +8,6 @@ public enum ResultStatusHTTP
     Not_Found = 404,
     Already_Exist = 409,
     Failed = 500,
+    NegativeTemperature
 
 }

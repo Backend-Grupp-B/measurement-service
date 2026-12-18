@@ -45,7 +45,7 @@ public class InsideTemperatureService : IInsideTemperatureService
 
         if (temperatureDto.Value < 0)
         {
-            return new CreateTemperatureResult(ResultStatusHTTP.Invalid);
+            return new CreateTemperatureResult(ResultStatusHTTP.NegativeTemperature);
         }
 
         var temperatureModel = new InsideTemperatureModel
