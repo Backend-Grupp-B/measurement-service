@@ -274,6 +274,6 @@ All kod och alla förslag har granskats och anpassats av gruppmedlemmarna. AI ha
 
 ## 13. Projektmedlemmar
 
-- [Namn / ansvar]
-- [Namn / ansvar]
-- [Namn / ansvar]
+- [Hans Turner/ Inside-Humidity]
+- [Isabelle Persson / Outside-Temperature]
+- [Selam Araya / Inside-Temperature]
