@@ -63,7 +63,7 @@ API:t erbjuder funktionalitet för att:
 
 - C#
 - ASP.NET Core
-- .NET [11]
+- .NET 11
 - REST API
 - HTTP / HTTPS
 - JSON
@@ -274,6 +274,6 @@ All kod och alla förslag har granskats och anpassats av gruppmedlemmarna. AI ha
 
 ## 13. Projektmedlemmar
 
-- [Hans Turner/ Inside-Humidity]
-- [Isabelle Persson / Outside-Temperature]
-- [Selam Araya / Inside-Temperature]
+- Hans Turner/ Inside-Humidity
+- Isabelle Persson / Outside-Temperature
+- Selam Araya / Inside-Temperature
