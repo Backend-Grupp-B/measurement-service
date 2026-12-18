@@ -184,10 +184,9 @@ För luftfuktighet är det tillåtna värdeintervallet 0–100 procent.
 
 ### Förutsättningar
 
-- [Visual Studio / Visual Studio Code]
-- .NET SDK [version]
+- Visual Studio
+- .NET SDK 11
 - Git
-- [Eventuella ytterligare beroenden]
 
 ### Hämta projektet
 
