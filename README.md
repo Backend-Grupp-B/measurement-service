@@ -6,7 +6,9 @@ Measurement Service API är ett REST API utvecklat i ASP.NET Core och C#. Projek
 
 API:t fungerar som en mellanhand mellan relay-applikationen och dashboarden. Relay-applikationen skickar in mätvärden till API:t, som sedan gör informationen tillgänglig för dashboarden.
 
-Projektet är utvecklat som en del av [kurs/projekt/utbildning].
+Projektet är utvecklat som en del av kursen Backend vid Nackademin.
+
+Gruppen har använt Azure DevOps för att planera, organisera och följa upp projektets utvecklingsarbete. Vi har arbetat med Boards för att skapa och fördela User Stories, Tasks och Features samt planera arbetet i Sprints. Azure DevOps har även använts för att följa projektets framsteg och hålla koll på arbetsuppgifter och ansvarsfördelning.
 
 ## 2. Systemarkitektur
 
